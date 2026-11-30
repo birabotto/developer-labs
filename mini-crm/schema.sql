@@ -1,0 +1,1 @@
+CREATE TABLE contacts (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL CHECK(length(trim(name))>0), email text UNIQUE NOT NULL, status text NOT NULL DEFAULT 'lead' CHECK(status IN ('lead','customer')), created_at timestamptz NOT NULL DEFAULT now());
