@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+test('adds a contact',async({page})=>{await page.goto(pathToFileURL(resolve('mini-crm/index.html')).href);await page.getByLabel('Name').fill('Demo User');await page.getByLabel('Email').fill('demo@example.com');await page.getByRole('button',{name:'Add contact'}).click();await expect(page.getByRole('listitem')).toHaveText('Demo User — demo@example.com');});
