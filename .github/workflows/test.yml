@@ -17,3 +17,16 @@ jobs:
 
       - run: npm install --prefix mini-crm/react-demo
       - run: npm run build --prefix mini-crm/react-demo
+      - name: PostgreSQL persistence smoke test
+        run: |
+          cd mini-crm/postgres
+          docker compose up -d --wait
+          trap 'docker compose down -v' EXIT
+          npm install
+          export DATABASE_URL=postgresql://demo:local-demo-only@127.0.0.1:5433/crm
+          node server.mjs &
+          API_PID=$!
+          trap 'kill "$API_PID" || true; docker compose down -v' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3001/contacts
+          curl --fail -H 'Content-Type: application/json' -d '{"name":"CI Demo","email":"ci@example.com"}' http://127.0.0.1:3001/contacts
+          curl --fail http://127.0.0.1:3001/contacts | grep -F 'ci@example.com'
