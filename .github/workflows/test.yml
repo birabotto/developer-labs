@@ -11,6 +11,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
-      - run: npm test
+      - run: npm run test:starter
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e:starter
+
+      - run: npm install --prefix mini-crm/react-demo
+      - run: npm run build --prefix mini-crm/react-demo
