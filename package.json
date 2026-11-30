@@ -7,7 +7,7 @@
     "api": "node rest-api/server.js",
     "support": "node ai-customer-support/demo.js",
     "test:e2e": "playwright test",
-    "test:starter": "node --test tests/retrieval.test.mjs",
+    "test:starter": "node --test tests/retrieval.test.mjs tests/api-starter.test.mjs",
     "api:starter": "node rest-api/server.mjs",
     "test:e2e:starter": "playwright test qa-automation/crm.spec.mjs"
   },
