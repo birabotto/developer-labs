@@ -1,0 +1,3 @@
+export const documents=[{id:'returns',text:'Returns are accepted within 30 days.'},{id:'shipping',text:'Shipping takes three business days.'}];
+export function retrieve(question){const words=question.toLowerCase().match(/[a-z]+/g)||[];return documents.map(d=>({...d,score:words.filter(w=>d.text.toLowerCase().includes(w)&&w.length>3).length})).filter(d=>d.score>0).sort((a,b)=>b.score-a.score);}
+export function answer(question){const matches=retrieve(question);return matches.length?{answer:matches[0].text,source:matches[0].id}:{answer:'No matching information found.',source:null};}
