@@ -1,0 +1,1 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {answer} from '../ai-customer-support/retrieve.mjs';test('returns a cited match',()=>assert.equal(answer('shipping').source,'shipping'));test('unknown query abstains',()=>assert.equal(answer('volcano').source,null));
